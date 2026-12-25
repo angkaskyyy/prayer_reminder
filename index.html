@@ -4,22 +4,123 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Prayer Reminder by Atma</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f4f6f8;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #4b5563;
+      --accent: #0f766e;
+      --accent-hover: #0d9488;
+      --border: #e5e7eb;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0f172a;
+        --card: #1e293b;
+        --text: #f1f5f9;
+        --muted: #94a3b8;
+        --accent: #2dd4bf;
+        --accent-hover: #5eead4;
+        --border: #334155;
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 2rem 1rem;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    .container {
+      background-color: var(--card);
+      max-width: 600px;
+      width: 100%;
+      padding: 2rem;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    }
+
+    h1 {
+      font-size: 1.75rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      margin-bottom: 1.5rem;
+    }
+
+    h2 {
+      font-size: 1.15rem;
+      margin-bottom: 0.75rem;
+    }
+
+    ul {
+      padding-left: 1.25rem;
+      margin-bottom: 1.75rem;
+    }
+
+    li {
+      margin-bottom: 0.5rem;
+    }
+
+    .footer {
+      border-top: 1px solid var(--border);
+      padding-top: 1.25rem;
+      font-size: 0.9rem;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    a:hover {
+      color: var(--accent-hover);
+      text-decoration: underline;
+    }
+  </style>
 </head>
 <body>
-  <h1>Prayer Reminder by Atma</h1>
-  <p>Aplikasi pengingat ibadah sholat dan puasa yang praktis dan gratis.</p>
+  <main class="container">
+    <h1>Prayer Reminder by Atma</h1>
+    <p class="subtitle">Aplikasi pengingat ibadah sholat dan puasa yang praktis, ringan, dan gratis.</p>
 
-  <h2>Fitur Utama</h2>
-  <ul>
-    <li>Pengingat jadwal sholat lokal dengan alarm suara.</li>
-    <li>Pencatatan qadha, Ramadhan, serta sinkronisasi kalender KHGT.</li>
-    <li>Dukungan tema Gelap/Terang serta Bahasa Indonesia & Inggris.</li>
-    <li><strong>Free Software</strong> — tidak perlu berlangganan sama sekali.</li>
-    <li><strong>Bebas iklan</strong> (karena saya malas untuk menambahkan iklan wkwk).</li>
-  </ul>
+    <h2>Fitur Utama</h2>
+    <ul>
+      <li>Pengingat jadwal sholat lokal dengan alarm suara.</li>
+      <li>Pencatatan qadha, Ramadhan, serta sinkronisasi kalender KHGT.</li>
+      <li>Dukungan tema Gelap/Terang serta Bahasa Indonesia & Inggris.</li>
+      <li><strong>Free Software</strong> — tidak perlu berlangganan sama sekali.</li>
+      <li><strong>Bebas iklan</strong> (karena saya malas untuk menambahkan iklan wkwk).</li>
+    </ul>
 
-  <p>
-    <a href="PRIVACY">Kebijakan Privasi (Privacy Policy)</a>
-  </p>
+    <div class="footer">
+      <a href="privacy.html">Kebijakan Privasi (Privacy Policy)</a>
+      <a href="mailto:stevenwjy87@gmail.com">Kontak Developer</a>
+    </div>
+  </main>
 </body>
 </html>
