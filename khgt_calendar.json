@@ -1,0 +1,12 @@
+{
+  "source": "KHGT PP Muhammadiyah",
+  "updated_at": "2026-12-25",
+  "years": {
+    "2025": { "hijri_year": 1446, "ramadhan_start": "2025-03-01", "syawal_start": "2025-03-30" },
+    "2026": { "hijri_year": 1447, "ramadhan_start": "2026-02-18", "syawal_start": "2026-03-20" },
+    "2027": { "hijri_year": 1448, "ramadhan_start": "2027-02-08", "syawal_start": "2027-03-09" },
+    "2028": { "hijri_year": 1449, "ramadhan_start": "2028-01-28", "syawal_start": "2028-02-26" },
+    "2029": { "hijri_year": 1450, "ramadhan_start": "2029-01-16", "syawal_start": "2029-02-15" },
+    "2030": { "hijri_year": 1451, "ramadhan_start": "2030-01-05", "syawal_start": "2030-02-04" }
+  }
+}
