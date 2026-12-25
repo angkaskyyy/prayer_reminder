@@ -1,0 +1,49 @@
+name: prayer_reminder
+description: "Prayer Reminder"
+publish_to: 'none'
+
+version: 0.1.0+1
+
+environment:
+  sdk: ^3.14.3
+
+dependencies:
+  flutter:
+    sdk: flutter
+  material_ui: ^1.1.0
+  cupertino_icons: ^1.0.8
+  sqflite: ^2.4.8
+  path: ^1.9.1
+  http: ^1.7.0
+  adhan: ^2.0.0+1
+  geolocator: ^14.0.1
+  shared_preferences: ^2.5.6
+  intl: ^0.20.3
+  flutter_local_notifications: ^23.2.0
+  timezone: ^0.11.2
+  permission_handler: ^13.1.1
+  url_launcher: ^6.3.3
+  google_sign_in: ^6.2.2
+  googleapis: ^13.2.0
+  extension_google_sign_in_as_googleapis_auth: ^2.0.2
+  audioplayers: ^6.8.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+  flutter_launcher_icons: ^0.14.2
+
+flutter_launcher_icons:
+  android: true
+  ios: false
+  image_path: "assets/icon/logo.png"
+  adaptive_icon_background: "#0B1120"
+  adaptive_icon_foreground: "assets/icon/logo.png"
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/icon/
+    - assets/audio/
+    - assets/data/all-regency.json
