@@ -4,6 +4,8 @@ import '../theme/app_theme.dart';
 
 import 'home_tab.dart';
 import 'ramadhan_tab.dart';
+import 'package:prayer_reminder/screens/tilawah_tab.dart';
+import 'package:prayer_reminder/screens/sunnah_tab.dart';
 import 'qadha_tab.dart';
 import 'settings_tab.dart';
 
@@ -81,6 +83,8 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                       children: [
                         const HomeTab(),
                         const RamadhanTab(),
+                        const TilawahTab(),
+                        const SunnahTab(),
                         QadhaTab(
                           isDark: isDark,
                           language: language,
@@ -100,7 +104,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                       ],
                     ),
 
-                    // Floating Pill Bottom Navigation Bar (4 ikon sejajar)
+                    // Floating Pill Bottom Navigation Bar (6 ikon)
                     Positioned(
                       left: 20,
                       right: 20,
@@ -126,50 +130,12 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                         child: Row(
                           mainAxisAlignment: MainAxisAlignment.spaceAround,
                           children: [
-                            IconButton(
-                              onPressed: () =>
-                                  setState(() => _currentIndex = 0),
-                              icon: Icon(
-                                Icons.home_rounded,
-                                size: 28,
-                                color: _currentIndex == 0
-                                    ? activeIconColor
-                                    : inactiveIconColor,
-                              ),
-                            ),
-                            IconButton(
-                              onPressed: () =>
-                                  setState(() => _currentIndex = 1),
-                              icon: Icon(
-                                Icons.nightlight_round,
-                                size: 28,
-                                color: _currentIndex == 1
-                                    ? activeIconColor
-                                    : inactiveIconColor,
-                              ),
-                            ),
-                            IconButton(
-                              onPressed: () =>
-                                  setState(() => _currentIndex = 2),
-                              icon: Icon(
-                                Icons.mosque_rounded,
-                                size: 28,
-                                color: _currentIndex == 2
-                                    ? activeIconColor
-                                    : inactiveIconColor,
-                              ),
-                            ),
-                            IconButton(
-                              onPressed: () =>
-                                  setState(() => _currentIndex = 3),
-                              icon: Icon(
-                                Icons.settings_rounded,
-                                size: 28,
-                                color: _currentIndex == 3
-                                    ? activeIconColor
-                                    : inactiveIconColor,
-                              ),
-                            ),
+                            _buildNavIcon(Icons.home_rounded, 0, activeIconColor, inactiveIconColor),
+                            _buildNavIcon(Icons.nightlight_round, 1, activeIconColor, inactiveIconColor),
+                            _buildNavIcon(Icons.menu_book_rounded, 2, activeIconColor, inactiveIconColor),
+                            _buildNavIcon(Icons.star_rounded, 3, activeIconColor, inactiveIconColor),
+                            _buildNavIcon(Icons.mosque_rounded, 4, activeIconColor, inactiveIconColor),
+                            _buildNavIcon(Icons.settings_rounded, 5, activeIconColor, inactiveIconColor),
                           ],
                         ),
                       ),
@@ -181,6 +147,17 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
           },
         );
       },
+    );
+  }
+
+  Widget _buildNavIcon(IconData icon, int index, Color active, Color inactive) {
+    return IconButton(
+      onPressed: () => setState(() => _currentIndex = index),
+      icon: Icon(
+        icon,
+        size: 24,
+        color: _currentIndex == index ? active : inactive,
+      ),
     );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 class AboutScreen extends StatelessWidget {
@@ -10,6 +11,8 @@ class AboutScreen extends StatelessWidget {
     required this.isDark,
     required this.language,
   });
+
+  static const String _supportEmail = 'support@atmaanantara.my.id';
 
   @override
   Widget build(BuildContext context) {
@@ -31,7 +34,7 @@ class AboutScreen extends StatelessWidget {
         foregroundColor: textColor,
         elevation: 0,
         title: Text(
-          isEn ? 'About Prayer Reminder' : 'Tentang Prayer Reminder',
+          isEn ? 'About Atma Kala' : 'Tentang Atma Kala',
           style: const TextStyle(fontWeight: FontWeight.bold),
         ),
         leading: IconButton(
@@ -39,7 +42,7 @@ class AboutScreen extends StatelessWidget {
           onPressed: () => Navigator.pop(context),
         ),
       ),
-      body: Padding(
+      body: SingleChildScrollView(
         padding: const EdgeInsets.all(24.0),
         child: Column(
           children: [
@@ -60,7 +63,8 @@ class AboutScreen extends StatelessWidget {
             ),
             const SizedBox(height: 24),
             Text(
-              'Prayer Reminder',
+              'Atma Kala Prayer Reminder',
+              textAlign: TextAlign.center,
               style: TextStyle(
                 fontSize: 22,
                 fontWeight: FontWeight.w800,
@@ -68,8 +72,8 @@ class AboutScreen extends StatelessWidget {
               ),
             ),
             const SizedBox(height: 8),
-            Text('Version 0.1.beta1', style: TextStyle(color: secondaryColor)),
-            Text('Build 1', style: TextStyle(color: secondaryColor)),
+            Text('Version 0.1.beta2', style: TextStyle(color: secondaryColor)),
+            Text('Build 2', style: TextStyle(color: secondaryColor)),
             const SizedBox(height: 16),
             Text(
               '2026 Will Be Sky Project by Atma Anantara',
@@ -99,6 +103,58 @@ class AboutScreen extends StatelessWidget {
                   );
                   if (await canLaunchUrl(url)) {
                     await launchUrl(url, mode: LaunchMode.externalApplication);
+                  }
+                },
+              ),
+            ),
+            const SizedBox(height: 14),
+            Container(
+              decoration: BoxDecoration(
+                color: cardColor,
+                borderRadius: BorderRadius.circular(16),
+                border: Border.all(color: borderColor),
+              ),
+              child: ListTile(
+                leading: Icon(Icons.mail_outline_rounded, color: accentColor),
+                title: Text(
+                  isEn ? 'Contact Support' : 'Kontak Support',
+                  style: TextStyle(
+                    color: textColor,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+                subtitle: Text(
+                  _supportEmail,
+                  style: TextStyle(color: secondaryColor, fontSize: 12.5),
+                ),
+                trailing: Icon(Icons.send_rounded, color: accentColor),
+                onTap: () async {
+                  final subject = Uri.encodeComponent(
+                    'Atma Kala Prayer Reminder (v0.1.beta2 Build 2) - Support',
+                  );
+                  final mailUri = Uri.parse(
+                    'mailto:$_supportEmail?subject=$subject',
+                  );
+                  if (await canLaunchUrl(mailUri)) {
+                    await launchUrl(
+                      mailUri,
+                      mode: LaunchMode.externalApplication,
+                    );
+                  } else {
+                    await Clipboard.setData(
+                      const ClipboardData(text: _supportEmail),
+                    );
+                    if (context.mounted) {
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        SnackBar(
+                          content: Text(
+                            isEn
+                                ? 'Email app not found. Copied $_supportEmail to clipboard.'
+                                : 'Aplikasi email tidak ditemukan. $_supportEmail disalin ke papan klip.',
+                          ),
+                        ),
+                      );
+                    }
                   }
                 },
               ),

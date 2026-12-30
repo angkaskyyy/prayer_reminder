@@ -207,9 +207,9 @@ class _HomeTabState extends State<HomeTab> {
   String _getNotifLabel(String type) {
     switch (type) {
       case 'standar':
-        return _isEn ? 'Default Phone Sound' : 'Notifikasi Standar HP';
+        return _isEn ? 'Default Notification Sound' : 'Bunyi Notifikasi Standar';
       case 'silent':
-        return _isEn ? 'Silent Banner' : 'Notifikasi Aja';
+        return _isEn ? 'Notification Only' : 'Hanya Notifikasi';
       case 'adzan':
       default:
         return 'Adzan';
@@ -308,7 +308,9 @@ class _HomeTabState extends State<HomeTab> {
                 type: 'standar',
                 currentType: currentType,
                 icon: Icons.notifications_active_outlined,
-                title: _isEn ? 'Default Phone Sound' : 'Notifikasi Standar HP',
+                title: _isEn
+                    ? 'Default Notification Sound'
+                    : 'Bunyi Notifikasi Standar',
                 subtitle: _isEn
                     ? 'Standard system notification sound & vibration'
                     : 'Bunyi notifikasi bawaan HP dan getar',
@@ -319,7 +321,7 @@ class _HomeTabState extends State<HomeTab> {
                 type: 'silent',
                 currentType: currentType,
                 icon: Icons.notifications_none_outlined,
-                title: _isEn ? 'Silent Banner' : 'Notifikasi Aja',
+                title: _isEn ? 'Notification Only' : 'Hanya Notifikasi',
                 subtitle: _isEn
                     ? 'Show silent notification banner without sound'
                     : 'Muncul banner notifikasi senyap tanpa suara',
@@ -393,6 +395,7 @@ class _HomeTabState extends State<HomeTab> {
       case 'Subuh':
         return times.sunrise;
       case "Jum'at":
+        return times.dhuhr.add(const Duration(hours: 1));
       case 'Dzuhur':
         return times.asr;
       case 'Ashar':
@@ -1117,16 +1120,33 @@ class _HomeTabState extends State<HomeTab> {
         children: [
           ClipRRect(
             borderRadius: BorderRadius.circular(8),
-            child: Image.asset('assets/icon/logo.png', width: 32, height: 32),
+            child: Image.asset('assets/icon/logo.png', width: 34, height: 34),
           ),
           const SizedBox(width: 10),
-          Text(
-            'Prayer Reminder',
-            style: TextStyle(
-              color: _textColor,
-              fontWeight: FontWeight.bold,
-              fontSize: 18,
-            ),
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(
+                'Atma Kala',
+                style: TextStyle(
+                  color: _textColor,
+                  fontWeight: FontWeight.bold,
+                  fontSize: 17,
+                  height: 1.15,
+                ),
+              ),
+              Text(
+                'Prayer Reminder',
+                style: TextStyle(
+                  color: _subTextColor,
+                  fontWeight: FontWeight.w500,
+                  fontSize: 9.5,
+                  letterSpacing: 0.3,
+                  height: 1.2,
+                ),
+              ),
+            ],
           ),
           const SizedBox(width: 10),
           Expanded(

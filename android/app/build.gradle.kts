@@ -1,3 +1,5 @@
+import java.io.File
+
 plugins {
     id("com.android.application")
     // The Flutter Gradle Plugin must be applied after the Android and Kotlin Gradle plugins.
@@ -5,7 +7,7 @@ plugins {
 }
 
 android {
-    namespace = "com.atma.reminder.medical"
+    namespace = "id.my.atmaanantara.reminder.prayer"
     compileSdk = 37
     ndkVersion = flutter.ndkVersion
 
@@ -22,7 +24,7 @@ android {
 
     defaultConfig {
         // TODO: Specify your own unique Application ID (https://developer.android.com/studio/build/application-id.html).
-    applicationId = "com.atma.reminder.prayer"
+    applicationId = "id.my.atmaanantara.reminder.prayer"
         // You can update the following values to match your application needs.
         // For more information, see: https://flutter.dev/to/review-gradle-config.
         minSdk = flutter.minSdkVersion
@@ -40,14 +42,25 @@ android {
             // TODO: Add your own signing config for the release build.
             // Signing with the debug keys for now, so `flutter run --release` works.
             signingConfig = signingConfigs.getByName("debug")
-            
-            applicationVariants.all {
-                val variant = this
-                variant.outputs
-                    .map { it as com.android.build.gradle.internal.api.BaseVariantOutputImpl }
-                    .forEach { output ->
-                        output.outputFileName = "Medication-Reminder-by-Atma.apk"
-                    }
+        }
+    }
+
+    applicationVariants.all {
+        val variant = this
+        if (variant.name == "release") {
+            variant.assembleProvider.get().doLast {
+                val outputDir = layout.buildDirectory.dir("outputs/flutter-apk").get().asFile
+                val oldFile = File(outputDir, "app-release.apk")
+                val oldSha1 = File(outputDir, "app-release.apk.sha1")
+                
+                val targetFile = File(outputDir, "Atma-Kala-Prayer-Reminder.apk")
+                if (oldFile.exists()) {
+                    oldFile.copyTo(targetFile, true)
+                }
+                val targetSha1 = File(outputDir, "Atma-Kala-Prayer-Reminder.apk.sha1")
+                if (oldSha1.exists()) {
+                    oldSha1.copyTo(targetSha1, true)
+                }
             }
         }
     }

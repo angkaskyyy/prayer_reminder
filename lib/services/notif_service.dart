@@ -144,14 +144,14 @@ class NotifService {
       ),
       AndroidNotificationChannel(
         'prayer_standar_v4',
-        'Notifikasi Standar HP',
+        'Bunyi Notifikasi Standar',
         description: 'Bunyi notifikasi standar perangkat',
         importance: Importance.high,
         playSound: true,
       ),
       AndroidNotificationChannel(
         'prayer_silent_v4',
-        'Notifikasi Aja (Senyap)',
+        'Hanya Notifikasi (Senyap)',
         description: 'Banner notifikasi tanpa suara',
         importance: Importance.high,
         playSound: false,
@@ -178,9 +178,9 @@ class NotifService {
       case 'prayer_adzan_silent_v4':
         return 'Adzan (Pemutar Khusus)';
       case 'prayer_standar_v4':
-        return 'Notifikasi Standar HP';
+        return 'Bunyi Notifikasi Standar';
       default:
-        return 'Notifikasi Aja (Senyap)';
+        return 'Hanya Notifikasi (Senyap)';
     }
   }
 
